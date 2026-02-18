@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Avatar | Mubashra Bashir</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+                    colors: { brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 900: '#0f172a' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { transition: background-color 0.3s ease, color 0.3s ease; }
+        .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .chat-scroll::-webkit-scrollbar { width: 4px; }
+        .chat-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        
+        /* --- CYBER CORE ANIMATION (CSS ONLY - NO IMAGE) --- */
+        .core-container {
+            position: relative;
+            width: 220px; height: 220px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .core-outer {
+            position: absolute; width: 100%; height: 100%;
+            border: 2px solid #3b82f6;
+            border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+            animation: morph 8s ease-in-out infinite;
+            opacity: 0.4; transition: border-color 0.5s ease;
+        }
+        .core-inner {
+            width: 100px; height: 100px;
+            background: radial-gradient(circle at 30% 30%, #3b82f6, #1d4ed8);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(59, 130, 246, 0.6);
+            position: relative; z-index: 10;
+            transition: background 0.5s ease, box-shadow 0.5s ease;
+        }
+        .core-inner::after {
+            content: ''; position: absolute; inset: -10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%; animation: pulse-ring 3s linear infinite;
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%; transform: rotate(0deg); }
+            50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(180deg); }
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 0.8; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+        
+        /* PROCESSING STATE (ORANGE) */
+        .core-container.processing .core-inner { background: radial-gradient(circle at 30% 30%, #f97316, #c2410c); box-shadow: 0 0 60px rgba(249, 115, 22, 0.6); }
+        .core-container.processing .core-outer { border-color: #f97316; animation: morph 2s linear infinite; }
+        
+        /* TYPING DOTS */
+        .typing-dot { animation: typing 1.4s infinite ease-in-out both; width: 5px; height: 5px; background-color: #3b82f6; border-radius: 50%; display: inline-block; margin: 0 1px; }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+        
+        .chips-scroll::-webkit-scrollbar { display: none; }
+        .chips-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased overflow-x-hidden">
+
+    <nav class="fixed top-0 w-full z-50 glass-nav bg-white/95 dark:bg-slate-900/95 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex flex-col"><span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white uppercase font-sans">Mubashra Bashir</span></div>
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <a href="index.html" class="hover:text-slate-900 dark:hover:text-white transition">About Me</a>
+                    <a href="chronology.html" class="hover:text-slate-900 dark:hover:text-white transition">Experience</a>
+                    <a href="competencies.html" class="hover:text-slate-900 dark:hover:text-white transition">Skills</a>
+                    <a href="liaison.html" class="text-brand-600 dark:text-brand-500 flex items-center gap-2 font-bold uppercase underline underline-offset-8 decoration-2">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Ask my Digital Avatar
+                    </a>
+                </div>
+                <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">
+                    <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-40 pb-20 px-6 min-h-screen flex flex-col justify-center">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-5 gap-16 items-center w-full">
+            
+            <div class="lg:col-span-2 flex flex-col items-center text-center">
+                <div id="avatar-container" class="core-container mb-12">
+                    <div class="core-outer"></div>
+                    <div class="core-inner"></div>
+                </div>
+
+                <h2 class="text-3xl font-serif font-bold text-slate-900 dark:text-white mb-2">Mubashra's Liaison AI</h2>
+                <p class="text-xs text-brand-600 dark:text-brand-400 font-bold tracking-[0.2em] uppercase mb-8">Neural Link to your Questions</p>
+                
+                <div class="flex items-center gap-2 px-4 py-1.5 bg-white dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700 shadow-sm">
+                    <span id="status-dot" class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <span id="status-text" class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Neural Link Active</span>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3">
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[32px] shadow-2xl overflow-hidden flex flex-col h-[650px] relative">
+                    
+                    <div class="p-5 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center backdrop-blur-md">
+                        <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Secure Interface</span>
+                    </div>
+
+                    <div id="chat-window" class="flex-1 p-8 overflow-y-auto chat-scroll space-y-6 flex flex-col bg-slate-50/50 dark:bg-black/20">
+                        <div class="flex gap-4 items-end">
+                            <div class="w-8 h-8 rounded-full bg-brand-600 flex items-center justify-center text-white font-bold text-[9px] shrink-0">AI</div>
+                            <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl rounded-bl-none shadow-sm border border-slate-100 dark:border-slate-700 max-w-[85%]">
+                                <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                    I am Mubashra's digital liaison. Ask me about her Total Experience, her MBA Medalist honors, or her specific career timeline at PureLogics.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-3 bg-white dark:bg-slate-900">
+                        <div class="flex gap-2 overflow-x-auto chips-scroll pb-2">
+                            <button onclick="fastQuery('Total professional experience?')" class="whitespace-nowrap px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-slate-600 dark:text-slate-300 rounded-full text-[10px] font-bold transition">⏱ Experience</button>
+                            <button onclick="fastQuery('Tell me about PureLogics')" class="whitespace-nowrap px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-slate-600 dark:text-slate-300 rounded-full text-[10px] font-bold transition">🏢 PureLogics</button>
+                            <button onclick="fastQuery('Education and Grades?')" class="whitespace-nowrap px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-slate-600 dark:text-slate-300 rounded-full text-[10px] font-bold transition">🎓 Education</button>
+                            <button onclick="fastQuery('What are your top skills?')" class="whitespace-nowrap px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white text-slate-600 dark:text-slate-300 rounded-full text-[10px] font-bold transition">🚀 Skills</button>
+                        </div>
+                    </div>
+
+                    <div class="p-5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+                        <div class="relative flex items-center">
+                            <input type="text" id="user-input" placeholder="Query the hub..." class="w-full bg-slate-100 dark:bg-slate-800 border-none px-6 py-4 rounded-xl text-sm outline-none focus:ring-2 ring-brand-500 transition dark:text-white pr-24">
+                            <button onclick="sendQuery()" class="absolute right-2 bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest transition">Query</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-center">
+        <p class="text-xs font-bold uppercase tracking-widest text-slate-400">© 2026 Mubashra Bashir. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // --- 1. ROBUST DATA BRAIN ---
+        const calculateExperience = () => {
+            const start = new Date('2019-07-01'); const now = new Date();
+            let y = now.getFullYear() - start.getFullYear(); let m = now.getMonth() - start.getMonth();
+            if (m < 0) { y--; m += 12; } return `${y} Years and ${m} Months`;
+        };
+
+        const brain = [
+            { 
+                triggers: ["experience", "years", "career", "history", "tenure", "total", "work", "long", "background"], 
+                response: `Mubashra has a total professional tenure of <strong>${calculateExperience()}</strong>, spanning from July 2019 to the present.` 
+            },
+            { 
+                triggers: ["purelogics", "pure", "logics", "current", "associate", "manager", "lead", "promotion", "role"], 
+                response: "Mubashra joined <strong>PureLogics</strong> in Dec 2021 as a TA Executive, was promoted to Lead in Aug 2022, and currently serves as the <strong>Associate HR & TA Manager (Dec 2025 - Present)</strong>." 
+            },
+            { 
+                triggers: ["education", "mba", "bba", "fast", "uvas", "medalist", "grades", "cgpa", "study", "university", "degree"], 
+                response: "She is a <strong>Double Medalist</strong>: MBA from FAST-NUCES (3.76 CGPA) and BBA from UVAS Business School (3.86 CGPA)." 
+            },
+            { 
+                triggers: ["skills", "expertise", "headhunt", "strategy", "recruitment", "policy", "tech", "competenc"], 
+                response: "Core competencies: <strong>Strategic Headhunting, Talent Acquisition, Employer Branding, and Organizational Compliance.</strong>" 
+            },
+            { 
+                triggers: ["contact", "email", "reach", "linkedin", "connect", "hire"], 
+                response: "CONTACT_CARD" 
+            }
+        ];
+
+        // --- 2. IMPROVED MATCHING ALGORITHM ---
+        const levenshtein = (a, b) => {
+            if (!a.length) return b.length; if (!b.length) return a.length;
+            const matrix = []; for (let i = 0; i <= b.length; i++) matrix[i] = [i];
+            for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+            for (let i = 1; i <= b.length; i++) {
+                for (let j = 1; j <= a.length; j++) {
+                    matrix[i][j] = b[i-1] === a[j-1] ? matrix[i-1][j-1] : Math.min(matrix[i-1][j-1]+1, matrix[i][j-1]+1, matrix[i-1][j]+1);
+                }
+            } return matrix[b.length][a.length];
+        };
+
+        const findBestMatch = (query) => {
+            const words = query.toLowerCase().replace(/[^\w\s]/gi, '').split(' ');
+            let highestScore = 0;
+            let bestResponse = "CONTACT_CARD";
+
+            brain.forEach(item => {
+                let score = 0;
+                item.triggers.forEach(trigger => {
+                    words.forEach(word => {
+                        // Scoring Logic:
+                        // Exact match = 10 points
+                        // Fuzzy match (typo) = 3 points
+                        if (word === trigger) score += 10;
+                        else if (word.length > 3 && trigger.length > 3 && levenshtein(word, trigger) <= 2) score += 3;
+                    });
+                });
+                
+                if (score > highestScore) {
+                    highestScore = score;
+                    bestResponse = item.response;
+                }
+            });
+            
+            // Only return a match if we actually found something relevant (score > 0)
+            return highestScore > 0 ? bestResponse : "CONTACT_CARD";
+        };
+
+        // --- 3. UI CONTROLS ---
+        const chatWindow = document.getElementById('chat-window');
+        const userInput = document.getElementById('user-input');
+        const avatarContainer = document.getElementById('avatar-container');
+        const statusText = document.getElementById('status-text');
+        const statusDot = document.getElementById('status-dot');
+
+        const addMessage = (content, isBot = true) => {
+            const wrapper = document.createElement('div');
+            wrapper.className = isBot ? "flex gap-4 items-end" : "flex gap-4 items-end justify-end";
+            const bubble = document.createElement('div');
+            bubble.className = isBot ? "bg-white dark:bg-slate-800 p-5 rounded-2xl rounded-bl-none shadow-sm border border-slate-100 dark:border-slate-700 max-w-[85%]" : "bg-brand-600 text-white p-5 rounded-2xl rounded-br-none shadow-md max-w-[85%]";
+            
+            if (content === "CONTACT_CARD") {
+                bubble.innerHTML = `<p class='text-sm mb-4 font-bold'>I don't have that specific data, but you can always reach to Mubashra here:</p><div class='flex flex-col gap-2'><a href='mailto:mubashrabashir111@gmail.com' class='bg-brand-600 text-white text-center py-3 rounded-xl font-bold text-xs uppercase tracking-widest'>Email Me</a><a href='https://linkedin.com/in/mubashrabashir' target='_blank' class='bg-[#0077b5] text-white text-center py-3 rounded-xl font-bold text-xs uppercase tracking-widest'>LinkedIn</a></div>`;
+            } else {
+                bubble.innerHTML = `<p class='text-sm ${isBot ? "text-slate-700 dark:text-slate-300" : ""} leading-relaxed'>${content}</p>`;
+            }
+
+            if (isBot) wrapper.innerHTML = `<div class="w-8 h-8 rounded-full bg-brand-600 flex items-center justify-center text-white font-bold text-[9px] shrink-0">AI</div>`;
+            wrapper.appendChild(bubble); chatWindow.appendChild(wrapper); chatWindow.scrollTop = chatWindow.scrollHeight;
+        };
+
+        const sendQuery = () => {
+            const query = userInput.value.trim(); if (!query) return;
+            addMessage(query, false); userInput.value = "";
+            
+            // Start Processing Animation
+            avatarContainer.classList.add('processing');
+            statusText.innerText = "Processing Data...";
+            statusDot.className = "w-2 h-2 rounded-full bg-orange-500 animate-pulse";
+            
+            // Calculate Response
+            const response = findBestMatch(query);
+
+            setTimeout(() => {
+                addMessage(response);
+                // Stop Processing Animation
+                avatarContainer.classList.remove('processing');
+                statusText.innerText = "Neural Link Active";
+                statusDot.className = "w-2 h-2 rounded-full bg-green-500 animate-pulse";
+            }, 1000);
+        };
+
+        function fastQuery(t) { userInput.value = t; sendQuery(); }
+        userInput.addEventListener("keypress", (e) => { if (e.key === "Enter") sendQuery(); });
+        function toggleTheme() { const h = document.querySelector('html'); h.classList.toggle('dark'); localStorage.setItem('theme', h.classList.contains('dark') ? 'dark' : 'light'); }
+        if (localStorage.getItem('theme') === 'dark') document.querySelector('html').classList.add('dark');
+    </script>
+</body>
+</html>

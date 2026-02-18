@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Chronology | Mubashra Bashir</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { transition: background-color 0.3s ease, color 0.3s ease; }
+        .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .timeline-line { border-left: 2px solid #e2e8f0; }
+        .dark .timeline-line { border-left: 2px solid #1e293b; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased">
+
+    <nav class="fixed top-0 w-full z-50 glass-nav bg-white/95 dark:bg-slate-900/95 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex flex-col">
+                <span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white uppercase font-sans">Mubashra Bashir</span>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <a href="index.html" class="hover:text-slate-900 dark:hover:text-white transition">About Me</a>
+                    <a href="chronology.html" class="text-brand-600 dark:text-brand-500">Experience</a>
+                    <a href="competencies.html" class="hover:text-slate-900 dark:hover:text-white transition">Skills</a>
+                    <a href="liaison.html" class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 text-brand-600 rounded-full hover:bg-brand-50 dark:hover:bg-slate-700 transition group">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        Ask my Digital Avatar
+                    </a>
+                </div>
+                
+                <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:ring-2 ring-brand-500 transition">
+                    <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-40 pb-12 px-6">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-end gap-8">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-serif font-bold text-slate-900 dark:text-white mb-6">Professional Chronology</h1>
+                <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+                    A timeline of strategic HR & Talent Acquisition leadership, from scaling talent acquisition at PureLogics to managing HR Ops.
+                </p>
+            </div>
+            
+            <div class="bg-brand-50 dark:bg-brand-900/20 border border-brand-200 dark:border-brand-800 p-6 rounded-2xl min-w-[200px]">
+                <p class="text-[10px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest mb-1">Total Experience</p>
+                <div id="exp-counter" class="text-3xl font-serif font-bold text-slate-900 dark:text-white">Calculating...</div>
+                <p class="text-[10px] text-slate-500 mt-1">Since July 2019</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pb-20 px-6">
+        <div class="max-w-5xl mx-auto pl-4 md:pl-0">
+            <div class="timeline-line ml-3 md:ml-6 space-y-16 pb-12">
+                
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-brand-600 border-4 border-white dark:border-slate-900 shadow-md z-10"></div>
+                    
+                    <div class="mb-8">
+                        <a href="https://purelogics.com/" target="_blank" class="group flex items-center gap-3 text-3xl font-serif font-bold text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-500 transition">
+                            PureLogics 
+                            <svg class="w-5 h-5 opacity-0 group-hover:opacity-100 transition transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-2">Dec 2021 — Present</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 mb-6 relative overflow-hidden group hover:border-brand-300 transition">
+                        <div class="absolute left-0 top-0 bottom-0 w-1 bg-brand-600"></div>
+                        <div class="flex flex-col md:flex-row justify-between mb-4">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Associate HR & Talent Acquisition Manager</h3>
+                            <span class="text-xs font-bold bg-brand-50 dark:bg-brand-900/30 text-brand-700 px-3 py-1 rounded-full self-start">Dec 2025 — Present</span>
+                        </div>
+                        <ul class="space-y-3 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            <li class="flex gap-3"><span class="text-brand-500">•</span> Directing end-to-end recruitment cycles and managing a multi-disciplinary talent team.</li>
+                            <li class="flex gap-3"><span class="text-brand-500">•</span> Optimizing retention frameworks across Engineering, Sales, and Ops departments.</li>
+                            <li class="flex gap-3"><span class="text-brand-500">•</span> Partnering with executive leadership for global workforce planning and skill gap analysis.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 mb-6 opacity-90 hover:opacity-100 transition">
+                        <div class="flex flex-col md:flex-row justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200">Talent Acquisition Lead</h3>
+                            <span class="text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 px-3 py-1 rounded-full self-start">Aug 2022 — Nov 2025</span>
+                        </div>
+                        <ul class="space-y-3 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            <li class="flex gap-3"><span class="text-slate-400">•</span> Executed campus recruitment drives and represented the firm at high-profile job fairs.</li>
+                            <li class="flex gap-3"><span class="text-slate-400">•</span> Spearheaded recruitment marketing to elevate the employer brand within the industry.</li>
+                            <li class="flex gap-3"><span class="text-slate-400">•</span> Designed inclusive policies that improved employee engagement metrics.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 opacity-80 hover:opacity-100 transition">
+                        <div class="flex flex-col md:flex-row justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200">Talent Acquisition Executive</h3>
+                            <span class="text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 px-3 py-1 rounded-full self-start">Dec 2021 — July 2022</span>
+                        </div>
+                        <ul class="space-y-3 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            <li class="flex gap-3"><span class="text-slate-400">•</span> Sourced candidates for technical and non-technical roles.</li>
+                            <li class="flex gap-3"><span class="text-slate-400">•</span> Managed initial screening and coordination with hiring managers.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 border-4 border-white dark:border-slate-900 shadow-md z-10"></div>
+                    
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-serif font-bold text-slate-900 dark:text-white">FM DAR (Saudi Arabia)</h2>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-2">Aug 2022 — Nov 2025</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 hover:border-brand-300 transition">
+                        <div class="mb-4">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Talent Acquisition & HR Executive</h3>
+                        </div>
+                        <ul class="space-y-3 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            <li class="flex gap-3"><span class="text-slate-400">•</span> Sourced and screened candidates for different roles within the Saudi market.</li>
+                            <li class="flex gap-3"><span class="text-slate-400">•</span> Assisted in onboarding, complex documentation, and HR record compliance.</li>
+                            <li class="flex gap-3"><span class="text-slate-400">•</span> Coordinated interviews with hiring managers and supported basic HR policy drafting.</li>
+                            <li class="flex gap-3"><span class="text-slate-400">•</span> Built networks through LinkedIn and job boards for strategic headhunting.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 border-4 border-white dark:border-slate-900 shadow-md z-10"></div>
+                    
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-serif font-bold text-slate-900 dark:text-white">Freelance</h2>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-2">Dec 2021 — July 2022</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Talent Acquisition Lead</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Spearheading talent acquisition leads and strategic headhunting operations for diverse clients, focusing on specialized role fulfillment.
+                        </p>
+                    </div>
+                </div>
+
+                 <div class="relative pl-8 md:pl-12">
+                    <div class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 border-4 border-white dark:border-slate-900 shadow-md z-10"></div>
+                    
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-serif font-bold text-slate-900 dark:text-white">Recruitment & Operations</h2>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-2">July 2019 — Nov 2021</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Managed end-to-end recruitment and operations for various clients, ensuring high-quality candidate sourcing and operational efficiency during early career development.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-24 pt-16 border-t border-slate-200 dark:border-slate-800">
+                <h2 class="text-3xl font-serif font-bold text-slate-900 dark:text-white mb-12">Academic & Professional Credentials</h2>
+                
+                <div class="mb-12 relative group">
+                    <div class="absolute inset-0 bg-brand-600 blur opacity-10 rounded-2xl group-hover:opacity-20 transition duration-500"></div>
+                    <div class="relative bg-white dark:bg-slate-900 p-8 rounded-2xl border-2 border-brand-200 dark:border-brand-800 shadow-xl flex flex-col md:flex-row justify-between items-center gap-6">
+                        <div class="flex items-center gap-6">
+                            <div class="p-4 bg-brand-50 dark:bg-brand-900/30 text-brand-600 rounded-full">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Professional Communication Certification</h3>
+                                <p class="text-sm font-bold text-brand-600 uppercase tracking-widest mt-1">LUMS, Lahore (Year 2025)</p>
+                            </div>
+                        </div>
+                        <span class="px-6 py-2 bg-brand-600 text-white text-xs font-bold uppercase tracking-widest rounded-full shadow-lg">Featured Credential</span>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="p-8 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-400 transition">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">MBA</h3>
+                                <p class="text-sm text-slate-500">FAST-NUCES, Lahore</p>
+                            </div>
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-700 text-[10px] font-bold uppercase tracking-widest rounded-full">Medalist</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">2023 — 2025 | <strong>CGPA 3.76</strong></p>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Specializations:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag">Recruitment</span>
+                            <span class="tag">Marketing Analytics</span>
+                            <span class="tag">Strategic Mgmt</span>
+                            <span class="tag">Financial Reporting</span>
+                        </div>
+                    </div>
+
+                    <div class="p-8 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-400 transition">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">BBA</h3>
+                                <p class="text-sm text-slate-500">UVAS Business School</p>
+                            </div>
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-700 text-[10px] font-bold uppercase tracking-widest rounded-full">Medalist</span>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">2017 — 2021 | <strong>CGPA 3.86</strong></p>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Focus:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag">Business Administration</span>
+                            <span class="tag">Org Behavior</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-center">
+        <p class="text-xs font-bold uppercase tracking-widest text-slate-400">© 2026 Mubashra Bashir. All Rights Reserved.</p>
+    </footer>
+
+    <style>
+        .tag { @apply px-2 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-[10px] font-bold text-slate-500 uppercase; }
+    </style>
+
+    <script>
+        // Experience Calculator
+        const startDate = new Date('2019-07-01');
+        const currentDate = new Date();
+        let years = currentDate.getFullYear() - startDate.getFullYear();
+        let months = currentDate.getMonth() - startDate.getMonth();
+        if (months < 0) { years--; months += 12; }
+        document.getElementById('exp-counter').innerText = `${years} Yrs ${months} Mos`;
+
+        function toggleTheme() {
+            const html = document.querySelector('html');
+            if (html.classList.contains('dark')) { html.classList.remove('dark'); localStorage.setItem('theme', 'light'); }
+            else { html.classList.add('dark'); localStorage.setItem('theme', 'dark'); }
+        }
+        if (localStorage.getItem('theme') === 'dark') { document.querySelector('html').classList.add('dark'); }
+    </script>
+</body>
+</html>
